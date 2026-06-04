@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VR Control Panel</title>
+</head>
+<body>
+
+<h2>Drunkness</h2>
+
+<input type="range" min="0" max="100" value="0" id="drunk" />
+<span id="value">0</span>
+
+<script>
+const ws = new WebSocket("ws://localhost:8080");
+
+ws.onopen = () => {
+    console.log("Connected to server");
+};
+ws.onerror = (e) => {
+    console.log("WebSocket error", e);
+};
+
+const slider = document.getElementById("drunk");
+const value = document.getElementById("value");
+
+slider.addEventListener("input", () => {
+    value.textContent = slider.value;
+
+    ws.send(JSON.stringify({
+        drunkness: Number(slider.value)
+    }));
+});
+</script>
+
+</body>
+</html>
